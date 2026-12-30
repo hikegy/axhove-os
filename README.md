@@ -40,8 +40,7 @@ axhove-os/
 │   ├── drivers/          # Device drivers
 │   └── include/          # Kernel headers
 ├── linker/               # Linker scripts
-├── scripts/              # Build and development scripts
-└── website/              # Private project website
+└── scripts/              # Build and development scripts
 ```
 
 ## Development status
