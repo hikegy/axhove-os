@@ -60,4 +60,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. During early deve
 
 ## License
 
-No license has been selected yet. Until one is added, all rights are reserved by the copyright holder. Do not assume this repository is open source or reuse its code without permission.
+Do not assume this repository is open source or reuse its code without permission.
