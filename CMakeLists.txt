@@ -16,6 +16,7 @@ add_executable(axhove_kernel
     kernel/core/main.cpp
     kernel/core/limine_requests.cpp
     kernel/arch/x86_64/entry.asm
+    kernel/arch/x86_64/serial.cpp
 )
 
 set_target_properties(axhove_kernel PROPERTIES
