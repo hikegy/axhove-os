@@ -18,6 +18,9 @@ add_executable(axhove_kernel
     kernel/arch/x86_64/entry.asm
     kernel/arch/x86_64/serial.cpp
     kernel/drivers/graphics/framebuffer.cpp
+    kernel/drivers/graphics/font.cpp
+    kernel/drivers/graphics/terminal.cpp
+    kernel/drivers/input/keyboard.cpp
 )
 
 set_target_properties(axhove_kernel PROPERTIES
@@ -55,6 +58,7 @@ target_link_options(axhove_kernel PRIVATE
 target_include_directories(axhove_kernel PRIVATE
     ${CMAKE_SOURCE_DIR}/kernel/include
     ${CMAKE_SOURCE_DIR}/kernel/drivers/graphics
+    ${CMAKE_SOURCE_DIR}/kernel/drivers/input
 )
 message(STATUS "Axhove OS version: ${PROJECT_VERSION}")
 message(STATUS "Target: x86_64-unknown-none-elf")
