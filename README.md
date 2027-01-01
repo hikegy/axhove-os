@@ -1,62 +1,88 @@
+
 # Axhove OS
 
-**Axhove** is an independent desktop operating system project targeting `x86_64` computers with UEFI firmware.
+**Axhove** is an independent desktop operating system project targeting x86_64 computers with UEFI firmware.
 
-> Status: early development / architecture and toolchain preparation.
+> Status: Early development — project foundation and toolchain preparation.
 
-## Project goals
+## Project Goals
 
-- Build a desktop operating system with an independently developed kernel and user space.
-- Start with a modular monolithic kernel written primarily in freestanding C++.
-- Develop and test in QEMU before validating on real hardware.
-- Build a custom graphics stack and desktop environment over time.
+- Build an independent desktop operating system.
+- Develop a custom kernel and user space.
+- Use a modular monolithic kernel architecture.
+- Develop the kernel primarily in freestanding C++20.
+- Build a custom graphics subsystem and desktop environment.
+- Test in QEMU before validating on real hardware.
 
-## Current technical direction
+## Current Technical Direction
 
-| Area | Initial decision |
+| Area | Initial Decision |
 |---|---|
 | Target architecture | x86_64 |
 | Firmware | UEFI |
-| Kernel architecture | Modular monolithic |
+| Kernel architecture | Modular Monolithic |
 | Kernel language | C++20 (freestanding) |
 | Low-level code | x86_64 Assembly |
-| Boot protocol | Limine (provisional) |
-| Initial graphics | UEFI GOP framebuffer |
+| Bootloader | Limine |
+| Boot protocol | Limine Boot Protocol |
+| Initial graphics | UEFI GOP Framebuffer |
 | Build system | CMake + Ninja |
 | Emulator | QEMU |
-| Host development OS | Kali Linux |
+| Development host | Kali Linux |
 
-These are project decisions, not a claim that every subsystem is already implemented.
+These decisions describe the intended architecture, not completed functionality.
 
-## Repository layout
+## Repository Layout
 
 ```text
 axhove-os/
-├── boot/                 # Bootloader configuration and related assets
-├── docs/                 # Architecture and engineering documentation
+├── boot/
+├── docs/
+│   ├── ARCHITECTURE.md
+│   └── ROADMAP.md
 ├── kernel/
-│   ├── arch/x86_64/      # CPU-specific code
-│   ├── core/             # Architecture-independent kernel code
-│   ├── drivers/          # Device drivers
-│   └── include/          # Kernel headers
-├── linker/               # Linker scripts
-└── scripts/              # Build and development scripts
+│   ├── arch/
+│   │   └── x86_64/
+│   ├── core/
+│   ├── drivers/
+│   └── include/
+├── linker/
+├── scripts/
+├── .clang-format
+├── .editorconfig
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
 ```
 
-## Development status
+## Development Status
 
-The project is in its foundation phase. The first milestone is a reproducible build that boots a minimal kernel in QEMU and writes diagnostic output to the serial console.
+Axhove is currently in its foundation phase.
 
-See [the roadmap](docs/ROADMAP.md) and [architecture notes](docs/ARCHITECTURE.md).
+The first milestone is a reproducible build that boots a minimal ELF64 kernel in QEMU through UEFI and writes diagnostic output to the serial console.
+
+See:
+
+- [Development Roadmap](docs/ROADMAP.md)
+- [Architecture Documentation](docs/ARCHITECTURE.md)
+- [Contribution Guidelines](CONTRIBUTING.md)
 
 ## Building
 
-Build instructions will be added once the cross-compilation toolchain and boot configuration are pinned down. Do not use the host compiler as a substitute for the planned `x86_64-elf` toolchain without explicitly documenting that decision.
+Build instructions will be added when the initial compiler configuration and boot process are implemented.
+
+The kernel will be compiled using a freestanding target:
+
+`x86_64-unknown-none-elf`
+
+The build must not silently substitute a Linux host target for the kernel target.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. During early development, keep changes small and explain the reason for each architectural decision.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes.
+
+Keep changes small, document architectural decisions, and test new functionality.
 
 ## License
 
-Do not assume this repository is open source or reuse its code without permission.
+See the [LICENSE](LICENSE) file for licensing terms.
