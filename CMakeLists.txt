@@ -14,6 +14,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(axhove_kernel
     kernel/core/main.cpp
+    kernel/core/limine_requests.cpp
     kernel/arch/x86_64/entry.asm
 )
 
@@ -31,6 +32,7 @@ target_compile_options(axhove_kernel PRIVATE
         -fno-stack-protector
         -fno-pic
         -fno-pie
+        -mcmodel=kernel
         -mno-red-zone
         -Wall
         -Wextra
@@ -41,6 +43,7 @@ target_compile_options(axhove_kernel PRIVATE
 target_link_options(axhove_kernel PRIVATE
     -nostdlib
     -static
+    -no-pie
     -fuse-ld=lld
     -Wl,-T,${CMAKE_SOURCE_DIR}/linker/kernel.ld
     -Wl,--build-id=none
@@ -52,6 +55,5 @@ target_include_directories(axhove_kernel PRIVATE
 )
 
 message(STATUS "Axhove OS version: ${PROJECT_VERSION}")
-message(STATUS "Target architecture: x86_64")
-message(STATUS "Kernel language: C++20")
-message(STATUS "Kernel mode: freestanding")
+message(STATUS "Target: x86_64-unknown-none-elf")
+message(STATUS "Kernel: freestanding C++20")
