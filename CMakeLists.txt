@@ -17,6 +17,7 @@ add_executable(axhove_kernel
     kernel/core/limine_requests.cpp
     kernel/arch/x86_64/entry.asm
     kernel/arch/x86_64/serial.cpp
+    kernel/drivers/graphics/framebuffer.cpp
 )
 
 set_target_properties(axhove_kernel PROPERTIES
