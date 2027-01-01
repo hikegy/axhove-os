@@ -64,6 +64,24 @@ void initialize() {
 
     serial::write_string("[IDT] Interrupt table loaded.\n");
 }
+extern "C" {
+    void irq0_stub();
+    void irq1_stub();
+    void irq2_stub();
+    void irq3_stub();
+    void irq4_stub();
+    void irq5_stub();
+    void irq6_stub();
+    void irq7_stub();
+    void irq8_stub();
+    void irq9_stub();
+    void irq10_stub();
+    void irq11_stub();
+    void irq12_stub();
+    void irq13_stub();
+    void irq14_stub();
+    void irq15_stub();
+}
 
 } // namespace interrupts
 
