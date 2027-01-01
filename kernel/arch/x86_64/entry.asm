@@ -8,13 +8,16 @@ EXTERN kernel_main
 
 kernel_entry:
     cli
+    cld
 
     lea rsp, [rel stack_top]
     and rsp, -16
 
+    xor rbp, rbp
     call kernel_main
 
 .halt:
+    cli
     hlt
     jmp .halt
 
