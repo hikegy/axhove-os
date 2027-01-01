@@ -6,6 +6,6 @@ void kernel_main()
 {
     for (;;)
     {
-        asm volatile("hlt");
+        asm volatile("cli; hlt");
     }
 }
