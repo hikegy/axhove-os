@@ -2,6 +2,7 @@
 #include "interrupts.hpp"
 #include "serial.hpp"
 #include "framebuffer.hpp"
+#include "pic.hpp"
 #include "terminal.hpp"
 #include "keyboard.hpp"
 
