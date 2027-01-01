@@ -23,6 +23,7 @@ add_executable(axhove_kernel
     kernel/drivers/input/keyboard.cpp
     kernel/arch/x86_64/idt.cpp
     kernel/arch/x86_64/interrupts.asm
+    kernel/arch/x86_64/pic.cpp
 )
 
 set_target_properties(axhove_kernel PROPERTIES
