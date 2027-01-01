@@ -1,0 +1,22 @@
+
+# Build output
+build/
+cmake-build-*/
+
+# Generated images
+*.iso
+*.img
+*.bin
+
+# Debug artifacts
+*.o
+*.a
+*.elf
+
+# Editor
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
