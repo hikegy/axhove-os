@@ -109,15 +109,6 @@ extern "C" [[noreturn]]
 void kernel_main() {
     serial::initialize();
     interrupts::initialize();
-    // TEMPORARY: test CPU divide-by-zero exception.
-    asm volatile(
-        "xor %%edx, %%edx\n\t"
-        "xor %%eax, %%eax\n\t"
-        "divl %%eax\n\t"
-        :
-        :
-        : "rax", "rdx"
-    );
     serial::write_string("[BOOT] Axhove kernel started.\n");
 
     if (!graphics::initialize()) {
