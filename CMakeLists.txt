@@ -1,0 +1,57 @@
+
+cmake_minimum_required(VERSION 3.25)
+
+project(AxhoveOS
+    VERSION 0.0.1
+    LANGUAGES CXX ASM_NASM
+)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+add_executable(axhove_kernel
+    kernel/core/main.cpp
+    kernel/arch/x86_64/entry.asm
+)
+
+set_target_properties(axhove_kernel PROPERTIES
+    OUTPUT_NAME "axhove"
+    SUFFIX ".elf"
+    LINKER_LANGUAGE CXX
+)
+
+target_compile_options(axhove_kernel PRIVATE
+    $<$<COMPILE_LANGUAGE:CXX>:
+        -ffreestanding
+        -fno-exceptions
+        -fno-rtti
+        -fno-stack-protector
+        -fno-pic
+        -fno-pie
+        -mno-red-zone
+        -Wall
+        -Wextra
+        -Wpedantic
+    >
+)
+
+target_link_options(axhove_kernel PRIVATE
+    -nostdlib
+    -static
+    -fuse-ld=lld
+    -Wl,-T,${CMAKE_SOURCE_DIR}/linker/kernel.ld
+    -Wl,--build-id=none
+    -Wl,-z,max-page-size=0x1000
+)
+
+target_include_directories(axhove_kernel PRIVATE
+    ${CMAKE_SOURCE_DIR}/kernel/include
+)
+
+message(STATUS "Axhove OS version: ${PROJECT_VERSION}")
+message(STATUS "Target architecture: x86_64")
+message(STATUS "Kernel language: C++20")
+message(STATUS "Kernel mode: freestanding")
