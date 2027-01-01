@@ -110,6 +110,7 @@ extern "C" [[noreturn]]
 void kernel_main() {
     serial::initialize();
     interrupts::initialize();
+    pic::initialize();
     serial::write_string("[BOOT] Axhove kernel started.\n");
 
     if (!graphics::initialize()) {
