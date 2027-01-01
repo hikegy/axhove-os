@@ -1,5 +1,5 @@
 #include <stdint.h>
-
+#include "interrupts.hpp"
 #include "serial.hpp"
 #include "framebuffer.hpp"
 #include "terminal.hpp"
@@ -108,6 +108,7 @@ void execute_command() {
 extern "C" [[noreturn]]
 void kernel_main() {
     serial::initialize();
+    interrupts::initialize();
     serial::write_string("[BOOT] Axhove kernel started.\n");
 
     if (!graphics::initialize()) {
