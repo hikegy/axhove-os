@@ -1,9 +1,8 @@
-
 #include "limine_requests.hpp"
 
 extern "C" {
 
-[[gnu::used, gnu::section(".limine_requests_start")]]
+[[gnu::used, gnu::aligned(8), gnu::section(".limine_requests_start")]]
 volatile uint64_t limine_requests_start_marker[4] = {
     0xf6b8f4b39de7d1ae,
     0xfab91a6940fcb9cf,
@@ -11,15 +10,14 @@ volatile uint64_t limine_requests_start_marker[4] = {
     0x181e920a7852b9d9
 };
 
-[[gnu::used, gnu::section(".limine_requests")]]
+[[gnu::used, gnu::aligned(8), gnu::section(".limine_requests")]]
 volatile uint64_t limine_base_revision[3] = {
     0xf9562b2d5c95a6c8,
     0x6a7b384944536bdc,
-    6
+    3
 };
 
-[[gnu::used, gnu::aligned(8),
-  gnu::section(".limine_requests")]]
+[[gnu::used, gnu::aligned(8), gnu::section(".limine_requests")]]
 volatile limine_framebuffer_request framebuffer_request = {
     {
         0xc7b1dd30df4c8b88,
@@ -31,7 +29,7 @@ volatile limine_framebuffer_request framebuffer_request = {
     nullptr
 };
 
-[[gnu::used, gnu::section(".limine_requests_end")]]
+[[gnu::used, gnu::aligned(8), gnu::section(".limine_requests_end")]]
 volatile uint64_t limine_requests_end_marker[2] = {
     0xadc0e0531bb10d03,
     0x9572709f31764c62
