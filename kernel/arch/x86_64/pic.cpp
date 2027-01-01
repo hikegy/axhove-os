@@ -66,3 +66,10 @@ void send_eoi(uint8_t irq) {
 }
 
 } // namespace pic
+extern "C" void irq_dispatch(uint64_t irq) {
+    if (irq >= 16) {
+        return;
+    }
+
+    pic::send_eoi(static_cast<uint8_t>(irq));
+}
