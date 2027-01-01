@@ -54,8 +54,8 @@ target_link_options(axhove_kernel PRIVATE
 
 target_include_directories(axhove_kernel PRIVATE
     ${CMAKE_SOURCE_DIR}/kernel/include
+    ${CMAKE_SOURCE_DIR}/kernel/drivers/graphics
 )
-
 message(STATUS "Axhove OS version: ${PROJECT_VERSION}")
 message(STATUS "Target: x86_64-unknown-none-elf")
 message(STATUS "Kernel: freestanding C++20")
